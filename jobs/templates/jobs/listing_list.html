@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DeKUT Attachment Hub</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #fdf2f6; color: #333; margin: 0; }
+        header { background: #ffd6e7; padding: 22px; text-align: center; }
+        header h1 { margin: 0; color: #a63b63; }
+        .container { max-width: 900px; margin: 24px auto; padding: 0 16px; }
+        .card { background: #fff; border-radius: 12px; padding: 16px 20px; margin-bottom: 16px;
+                box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-left: 6px solid #a7d7a7; }
+        .card h2 { margin: 0 0 6px; font-size: 18px; color: #2f6b2f; }
+        .meta { font-size: 14px; color: #666; margin-bottom: 8px; }
+        .tag { display: inline-block; background: #ffe0ec; color: #a63b63; padding: 2px 10px;
+               border-radius: 20px; font-size: 12px; margin: 0 6px 6px 0; }
+        .apply { display: inline-block; margin-top: 10px; background: #a7d7a7; color: #1e4d1e;
+                 padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; }
+        .apply:hover { background: #8cc98c; }
+    </style>
+</head>
+<body>
+    <header><h1>DeKUT Attachment Hub</h1></header>
+    <div class="container">
+        {% for listing in listings %}
+        <div class="card">
+            <h2>{{ listing.title }}</h2>
+            <div class="meta">{{ listing.organization }} · {{ listing.location }}</div>
+            <span class="tag">{{ listing.get_listing_type_display }}</span>
+            {% if listing.deadline %}<span class="tag">Deadline: {{ listing.deadline }}</span>{% endif %}
+            <p>{{ listing.description }}</p>
+            <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
+        </div>
+        {% empty %}
+        <p>No listings yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
