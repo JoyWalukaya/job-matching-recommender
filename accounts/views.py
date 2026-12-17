@@ -6,7 +6,7 @@ from .forms import SignupForm
 def signup(request):
     #checking whether the form was submitted
     if request.method =="POST":
-        #filling the form with what was typed
+        #filling the form with whatever was typed
         form = SignupForm(request.POST)
         #validating it
         if form.is_valid():
