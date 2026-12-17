@@ -9,7 +9,7 @@ class SignupForm(UserCreationForm):
 
     class Meta:
         model=User
-        #asking only for email here the password fields come from user creation form
+        #asking only for the email here the password fields come from user creation form
         fields = ("email",)
         #rejecting an email that is already taken
         def clean_email(self):
