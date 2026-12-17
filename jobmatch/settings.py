@@ -127,6 +127,6 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
-#sendings users to homepage after they log in or out
+#sendings users to homepage after they log in or log out
 LOGIN_REDIRECT_URL = "listing_list"
 LOGOUT_REDIRECT_URL= "listing_list"
