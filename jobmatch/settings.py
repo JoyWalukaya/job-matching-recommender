@@ -130,3 +130,7 @@ MAILERS = {
 #sendings users to homepage after they log in or log out
 LOGIN_REDIRECT_URL = "listing_list"
 LOGOUT_REDIRECT_URL= "listing_list"
+
+#telling django where uploaded files live and how they are served
+MEDIA_URL ="/media/"
+MEDIA_ROOT = BASE_DIR / "media"
