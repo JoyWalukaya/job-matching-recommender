@@ -37,6 +37,7 @@
         <div style="text-align:right; margin-bottom:8px; font-size:14px;">
             {% if user.is_authenticated %}
                 Hi, {{ user.email }}
+                <a href="{% url 'profile'%}"style="color:#a63b63;margin:0 10px;">My profile</a>
                 <form method="post" action="{% url 'logout' %}" style="display:inline; margin-left:8px;">
                     {% csrf_token %}
                     <button type="submit" style="background:#a63b63;color:#fff;border:none;padding:5px 12px;border-radius:14px;cursor:pointer;">Log out</button>
