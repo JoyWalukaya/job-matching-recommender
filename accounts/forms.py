@@ -27,4 +27,8 @@ class SignupForm(UserCreationForm):
             if commit:
                 user.save()
             return user    
-        
+#building the form students use to edit their profile
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields=("headline","skills","cv")       
