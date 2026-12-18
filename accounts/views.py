@@ -5,20 +5,22 @@ from django.contrib.auth.decorators import login_required
 from .forms import ProfileForm
 from .models import Profile
 
-#showing and saving the logged in student profile
+# showing and saving the logged in student profile
 @login_required
 def profile(request):
-     #fetching this users profile creating it the first time they visit
-     profile, created = Profile.objects.get_or_create(user=request.user)
-     if request.method =="POST":
-          #request.FILES carries the uploaded CV , instance edits the existing profile
-          form = ProfileForm(request.POST, request.FILES, instance = profile)
-          if form.is_valid():
-               form.save()
-               return redirect("profile")
-          else:
-               form= ProfileForm(instance=profile)
-          return render(request, "accounts/profile.html", {"form": form})
+    # fetching this user's profile, creating it the first time they visit
+    profile, created = Profile.objects.get_or_create(user=request.user)
+    if request.method == "POST":
+        # request.FILES carries the uploaded CV, instance edits the existing profile
+        form = ProfileForm(request.POST, request.FILES, instance=profile)
+        if form.is_valid():
+            form.save()
+            return redirect("profile")
+    else:
+        # showing the current profile on a normal visit
+        form = ProfileForm(instance=profile)
+    # returning the page, at the function level so GET and an invalid POST both reach it
+    return render(request, "accounts/profile.html", {"form": form})
      
 #handling student signup
 def signup(request):
