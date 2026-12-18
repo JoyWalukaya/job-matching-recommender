@@ -19,10 +19,7 @@ def profile(request):
           else:
                form= ProfileForm(instance=profile)
           return render(request, "accounts/profile.html", {"form": form})
-          
-
-
-
+     
 #handling student signup
 def signup(request):
     #checking whether the form was submitted
