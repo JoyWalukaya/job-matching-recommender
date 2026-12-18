@@ -22,6 +22,11 @@
 <body>
   <div class="box">
     <h1>My profile</h1>
+    {% if messages %}
+    {%for message  in messages%}
+    <div style ="background:#e3f6df; color:#2f6b2f; padding:8px 12px; border-radius:8px; margin-bottom:12px; font-size:14px;">{{message}}</div>
+    {% endfor%}
+    {% endif%}
     <form method="post" enctype="multipart/form-data">
       {% csrf_token %}
 

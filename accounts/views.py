@@ -4,6 +4,7 @@ from .forms import SignupForm
 from django.contrib.auth.decorators import login_required
 from .forms import ProfileForm
 from .models import Profile
+from django.contrib import messages
 
 # showing and saving the logged in student profile
 @login_required
@@ -15,6 +16,8 @@ def profile(request):
         form = ProfileForm(request.POST, request.FILES, instance=profile)
         if form.is_valid():
             form.save()
+            #adding a one time confirmation note
+            messages.success(request, "Profile saved.")
             return redirect("profile")
     else:
         # showing the current profile on a normal visit
