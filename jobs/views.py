@@ -1,5 +1,10 @@
+from django.contrib.auth.decorators import login_required
+from accounts.models import Profile
+from .matcher import rank_listing
 from django.shortcuts import render
 from .models import Listing
+
+
 
 #building the view that shows listings, optionally filtered by type
 def listing_list(request):
@@ -19,3 +24,16 @@ def listing_list(request):
         "selected_type":selected_type, 
      }
     return render(request, "jobs/listing_list.html", context)    
+
+#ranking all listings for the logged in student
+@login_required
+def find_your_fit(request):
+    #getting this student's profile
+    profile, created =Profile.objects.get_or_create(user=request.user)
+    #joining the headline and skills into one text to match on
+    profile_text =f"{profile.headline} {profile .skills}"
+    #pulling every listing
+    listings = list(Listing.objects.all())
+    #ranking them against the profile
+    results = rank_listings(profile_text, listings)
+    return render (request, "jobs/find_your_fit.html", {"results":results, "profile":profile})
