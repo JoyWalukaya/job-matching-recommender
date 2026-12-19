@@ -52,4 +52,9 @@ def rank_listings(profile_text, listings):
     #stage 2: the cross-encoder reads the profile and each job together and scores the fit
     pairs = [(profile_text, f"{job.title}. {job.description}") for job in shortlist]
     rerank_scores = reranker.predict(pairs)
+
+    #turning each raw score into a 0 to 100 percentage with a sigmoid
+    results =[(round(1/(1 + math.exp(-score))*100),job) for score, job in zip(rerank_scores, shortlist)]
+
+    #sorting by that perscentage, best first
     
