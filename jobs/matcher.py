@@ -57,4 +57,6 @@ def rank_listings(profile_text, listings):
     results =[(round(1/(1 + math.exp(-score))*100),job) for score, job in zip(rerank_scores, shortlist)]
 
     #sorting by that perscentage, best first
-    
+    results.sort(key=lambda pair:pair[0], reverse=True)
+    return results
+
