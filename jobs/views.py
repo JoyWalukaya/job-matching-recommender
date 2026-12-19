@@ -1,6 +1,6 @@
 from django.contrib.auth.decorators import login_required
 from accounts.models import Profile
-from .matcher import rank_listing
+from .matcher import rank_listings
 from django.shortcuts import render
 from .models import Listing
 
