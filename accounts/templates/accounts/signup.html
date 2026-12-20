@@ -1,33 +1,17 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign up</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #fdf2f6; display: flex; justify-content: center; }
-    .box { background: #fff; margin-top: 50px; padding: 28px; border-radius: 14px; width: 340px;
-           box-shadow: 0 1px 6px rgba(0,0,0,0.1); }
-    h1 { color: #a63b63; font-size: 20px; margin-top: 0; }
-    label { display: block; font-size: 14px; margin: 14px 0 4px; color: #444; }
-    input { width: 100%; padding: 9px; border: 1px solid #e3b6c8; border-radius: 8px;
-            font-size: 14px; box-sizing: border-box; }
-    .pw-row { position: relative; }
-    .toggle { position: absolute; right: 8px; top: 7px; background: none; border: none;
-              cursor: pointer; font-size: 16px; }
-    .match { font-size: 13px; margin-top: 8px; color: #999; display: flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 50%; background: #ccc; display: inline-block; }
-    .dot.ok { background: #46b36b; }
-    .errors { background: #ffe0e6; border: 1px solid #f3a9bd; border-radius: 8px;
-              padding: 10px 12px; margin-bottom: 8px; }
-    .errors p { margin: 2px 0; color: #a12343; font-size: 13px; }
-    button.submit { margin-top: 18px; width: 100%; background: #a63b63; color: #fff; border: none;
-                    padding: 11px; border-radius: 8px; cursor: pointer; font-size: 15px; }
-    a { color: #a63b63; }
-  </style>
-</head>
-<body>
-  <div class="box">
+{% extends "base.html" %}
+
+{% block styles %}
+  .pw-row{position:relative;}
+  .toggle{position:absolute;right:8px;top:7px;background:none;border:none;cursor:pointer;font-size:16px;}
+  .match{font-size:13px;margin-top:8px;color:#999;display:flex;align-items:center;gap:6px;}
+  .dot{width:10px;height:10px;border-radius:50%;background:#ccc;display:inline-block;}
+  .dot.ok{background:#46b36b;}
+  .errors{background:#fde4ee;border:1px solid var(--pink-line);border-radius:8px;padding:10px 12px;margin-bottom:8px;}
+  .errors p{margin:2px 0;color:#a12343;font-size:13px;}
+{% endblock %}
+
+{% block content %}
+  <div class="formbox">
     <h1>Create your account</h1>
 
     {% if form.errors %}
@@ -41,7 +25,6 @@
 
     <form method="post">
       {% csrf_token %}
-
       <label for="email">Email</label>
       <input type="email" name="email" id="email" value="{{ form.email.value|default:'' }}" required>
 
@@ -59,52 +42,27 @@
 
       <div class="match"><span class="dot" id="dot"></span><span id="matchText">Passwords will match here</span></div>
 
-      <button type="submit" class="submit">Sign up</button>
+      <button type="submit" class="btn btn-green" style="margin-top:18px;width:100%;">Sign up</button>
     </form>
-
-    <p style="font-size:13px; margin-top:14px;">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+    <p style="font-size:13px;margin-top:14px;">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
   </div>
 
   <script>
-    // grabbing the two password boxes and the indicator pieces
-    const pw1 = document.getElementById("pw1");
-    const pw2 = document.getElementById("pw2");
-    const dot = document.getElementById("dot");
-    const matchText = document.getElementById("matchText");
-
-    // checking whether the two passwords match
-    function checkMatch() {
-      // waiting until the confirm box has something in it
-      if (pw2.value.length === 0) {
-        dot.classList.remove("ok");
-        matchText.textContent = "Passwords will match here";
-        return;
-      }
-      // comparing the two typed values
-      if (pw1.value === pw2.value) {
-        dot.classList.add("ok");
-        matchText.textContent = "Passwords match";
-      } else {
-        dot.classList.remove("ok");
-        matchText.textContent = "Passwords do not match yet";
-      }
+    const pw1=document.getElementById("pw1");
+    const pw2=document.getElementById("pw2");
+    const dot=document.getElementById("dot");
+    const matchText=document.getElementById("matchText");
+    function checkMatch(){
+      if(pw2.value.length===0){dot.classList.remove("ok");matchText.textContent="Passwords will match here";return;}
+      if(pw1.value===pw2.value){dot.classList.add("ok");matchText.textContent="Passwords match";}
+      else{dot.classList.remove("ok");matchText.textContent="Passwords do not match yet";}
     }
-
-    // running the check every time either box changes
-    pw1.addEventListener("input", checkMatch);
-    pw2.addEventListener("input", checkMatch);
-
-    // switching a password box between hidden and visible
-    function toggle(id, btn) {
-      const box = document.getElementById(id);
-      if (box.type === "password") {
-        box.type = "text";
-        btn.textContent = "🙈";
-      } else {
-        box.type = "password";
-        btn.textContent = "👁";
-      }
+    pw1.addEventListener("input",checkMatch);
+    pw2.addEventListener("input",checkMatch);
+    function toggle(id,btn){
+      const box=document.getElementById(id);
+      if(box.type==="password"){box.type="text";btn.textContent="🙈";}
+      else{box.type="password";btn.textContent="👁";}
     }
   </script>
-</body>
-</html>
+{% endblock %}

@@ -1,47 +1,31 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Find your fit</title>
-  <style>
-    body { font-family: Arial, sans-serif; background: #fdf2f6; color: #333; margin: 0; }
-    header { background: #ffd6e7; padding: 24px 20px; text-align: center; }
-    header h1 { margin: 0; color: #a63b63; font-size: 24px; }
-    .container { max-width: 800px; margin: 24px auto; padding: 0 16px; }
-    .card { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
-            box-shadow: 0 1px 5px rgba(0,0,0,0.08); }
-    .card h2 { margin: 0 0 4px; font-size: 17px; color: #2f6b2f; }
-    .meta { font-size: 13px; color: #777; margin-bottom: 8px; }
-    .fit { float: right; background: #ffe0ec; color: #a63b63; padding: 3px 10px;
-           border-radius: 20px; font-size: 13px; font-weight: bold; }
-    .best { background: #a63b63; color: #fff; }
-    .apply { display: inline-block; margin-top: 10px; background: #a7d7a7; color: #1e4d1e;
-             padding: 8px 16px; border-radius: 8px; text-decoration: none; font-weight: bold; }
-    a.back { color: #a63b63; }
-    .empty { background: #fff; padding: 18px; border-radius: 12px; }
-  </style>
-</head>
-<body>
-  <header><h1>Find your fit</h1></header>
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="hero">
+    <h1>Find your fit</h1>
+  </section>
+
   <div class="container">
-    <p><a class="back" href="{% url 'listing_list' %}">Back to all listings</a></p>
+    <p style="text-align:center;margin-bottom:18px;">
+      <a class="btn btn-ghost" href="{% url 'listing_list' %}">Back to all listings</a>
+    </p>
 
     {% if not profile.skills %}
-      <div class="empty">
+      <div class="card" style="max-width:520px;margin:0 auto;">
         Add your skills on <a href="{% url 'profile' %}">your profile</a> first, then come back to see your best matches.
       </div>
     {% else %}
-      {% for percent, listing in results %}
-        <div class="card">
-            {% if forloop.first %}<span class ="fit best">Best match</span>{% endif %}
-          <h2>{{ listing.title }}</h2>
-          <div class="meta">{{ listing.organization }} · {{ listing.location }} · {{ listing.get_listing_type_display }}</div>
-          <div>{{ listing.description|truncatewords:30 }}</div>
-          <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
-        </div>
-      {% endfor %}
+      <div style="max-width:720px;margin:0 auto;">
+        {% for percent, listing in results %}
+          <div class="card" style="margin-bottom:16px;">
+            {% if forloop.first %}<span class="tag type-internship" style="float:right;">Best match</span>{% endif %}
+            <h2>{{ listing.title }}</h2>
+            <div class="meta">{{ listing.organization }} · {{ listing.location }} · {{ listing.get_listing_type_display }}</div>
+            <div class="desc">{{ listing.description|truncatewords:30 }}</div>
+            <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
+          </div>
+        {% endfor %}
+      </div>
     {% endif %}
   </div>
-</body>
-</html>
+{% endblock %}
