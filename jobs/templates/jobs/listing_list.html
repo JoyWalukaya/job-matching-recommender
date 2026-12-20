@@ -7,44 +7,41 @@
   <style>
     :root{
       --ink:#2c2c2c; --muted:#8a8a8a;
-      --pink:#f7c5d9; --pink-soft:#fde4ee; --pink-deep:#e07aa6;
-      --green:#cdebd0; --green-soft:#e7f4e4; --green-deep:#7bc98a;
-      --page:#fbf8fa;
+      --pink:#fbdde9; --pink-soft:#fdeff5; --pink-line:#f1d2e1;
+      --green-soft:#eaf6e8; --green-deep:#86cf90;
+      --page:#fdfbfc;
     }
     *{box-sizing:border-box;}
     body{font-family:'Segoe UI',Arial,sans-serif;background:var(--page);color:var(--ink);margin:0;}
 
-    /* floating nav bar */
     .nav{display:flex;align-items:center;justify-content:space-between;background:#fff;
          margin:18px auto;padding:12px 22px;max-width:1100px;border-radius:40px;
          box-shadow:0 4px 18px rgba(0,0,0,0.06);}
     .brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;}
-    .brand span{color:var(--pink-deep);}
     .nav-actions{display:flex;align-items:center;gap:10px;}
     .btn{border:none;cursor:pointer;font-size:14px;padding:9px 18px;border-radius:30px;
          text-decoration:none;display:inline-block;font-weight:600;}
     .btn-green{background:var(--green-deep);color:#fff;}
-    .btn-green:hover{background:#69bd7a;}
+    .btn-green:hover{background:#73c07e;}
     .btn-pink{background:var(--pink);color:var(--ink);}
-    .btn-pink:hover{background:#f3b2cd;}
-    .btn-ghost{background:transparent;color:var(--ink);border:1px solid #e3e3e3;}
-    .btn-ghost:hover{border-color:var(--pink-deep);color:var(--pink-deep);}
+    .btn-pink:hover{background:#f7cfe0;}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid #e6e6e6;}
+    .btn-ghost:hover{border-color:#eab6d0;}
     .logout-form{display:inline;margin:0;}
 
-    /* inset hero card */
-    .hero{position:relative;overflow:hidden;max-width:1100px;margin:10px auto 26px;
-    border-radius:26px;text-align:center;background:#f6cada;padding:72px 30px;
-    box-shadow:insert 0 12px 34px rgba(120,60,90,0.24), insert 0 -8px 24px rgba(120,60,90,0.10);}
-    .hero h1{margin:0;font-size:40px;color:#1f1f1f;letter-spacing:.3px;position:relative;}
-    .hero .cta{margin-top:22px;position:relative;}
-    .spark{position:absolete;background:#fff; border-radius:50%;opacity:.7;}
+    .hero{position:relative;overflow:hidden;max-width:760px;margin:10px auto 22px;
+          border-radius:22px;text-align:center;background:var(--pink-soft);padding:40px 28px;
+          box-shadow:inset 0 10px 26px rgba(150,110,130,0.15), inset 0 -6px 16px rgba(150,110,130,0.07);
+          border-radius:22px; text-align:center;background:var(--pink-soft);padding:40px 28px;}
+    .hero h1{margin:0;font-size:30px;color:#1f1f1f;position:relative;}
+    .hero .cta{margin-top:18px;position:relative;}
+    .spark{position:absolute;background:#fff;border-radius:50%;opacity:.7;}
 
-    /* body */
     .container{max-width:1100px;margin:0 auto 40px;padding:0 20px;}
     .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;}
     .chip{padding:8px 18px;border-radius:30px;text-decoration:none;font-size:14px;
-          background:#fff;color:var(--ink);border:1px solid #eacdd9;}
-    .chip.active{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep);}
+          background:#fff;color:var(--ink);border:1px solid var(--pink-line);}
+    .chip.active{background:var(--pink);color:var(--ink);border-color:var(--pink-line);}
 
     .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
     .card{background:#fff;border-radius:16px;padding:18px;
@@ -52,14 +49,13 @@
     .card h2{margin:0 0 6px;font-size:17px;color:var(--ink);}
     .meta{font-size:13px;color:var(--muted);margin-bottom:10px;}
     .tag{display:inline-block;padding:3px 12px;border-radius:30px;font-size:12px;
-         margin:0 6px 10px 0;background:#f0f0f0;color:#555;}
-    .tag.type-job{background:#efefef;color:#444;}
+         margin:0 6px 10px 0;background:#f1f1f1;color:#666;}
     .tag.type-attachment{background:var(--green-soft);color:#4f9a5e;}
-    .tag.type-internship{background:var(--pink-soft);color:var(--pink-deep);}
+    .tag.type-internship{background:var(--pink-soft);color:#9a6a82;}
     .desc{font-size:14px;color:#555;flex-grow:1;}
     .apply{margin-top:12px;background:var(--green-deep);color:#fff;padding:9px 16px;
            border-radius:30px;text-decoration:none;font-weight:600;text-align:center;}
-    .apply:hover{background:#69bd7a;}
+    .apply:hover{background:#73c07e;}
   </style>
 </head>
 <body>
@@ -81,15 +77,15 @@
   </nav>
 
   <section class="hero">
-    <span class="spark" style="width:8px;height:8px;top:26px;left:16px;"></span>
-    <span clas="spark" style="width:5px;height:5px;top:70px;left:16px;"></span>
-    <span class="spark" style="width:11px;height:11px;bottom:28px;left:28%;opacity:.5;"></span>
-    <span class="spark" style="width:6px;height:6px; bottom:46px;right:18%;"></span>
+    <span class="spark" style="width:8px;height:8px;top:18px;left:16%;"></span>
+    <span class="spark" style="width:5px;height:5px;top:46px;left:72%;"></span>
+    <span class="spark" style="width:9px;height:9px;bottom:18px;left:28%;opacity:.5;"></span>
+    <span class="spark" style="width:6px;height:6px;bottom:28px;right:18%;"></span>
     <h1>DeKUT Attachment Hub</h1>
     {% if user.is_authenticated %}
-    <div class="cta"><a class="btn btn-green" href="{% url 'find_your_fit' %}">Find your fit</a></div>
+      <div class="cta"><a class="btn btn-green" href="{% url 'find_your_fit' %}">Find your fit</a></div>
     {% else %}
-    <div class="cta"> <a class="btn btn-pink" href="{% url 'signup' %}">Get started</a></div>
+      <div class="cta"><a class="btn btn-pink" href="{% url 'signup' %}">Get started</a></div>
     {% endif %}
   </section>
 
