@@ -34,9 +34,7 @@
     {% else %}
       {% for percent, listing in results %}
         <div class="card">
-          <span class="fit {% if forloop.first %}best{% endif %}">
-            {% if forloop.first %}Best match · {% endif %}{{ percent }}% fit
-          </span>
+            {% if forloop.first %}<span class ="fit best">Best match</span>{% endif %}
           <h2>{{ listing.title }}</h2>
           <div class="meta">{{ listing.organization }} · {{ listing.location }} · {{ listing.get_listing_type_display }}</div>
           <div>{{ listing.description|truncatewords:30 }}</div>

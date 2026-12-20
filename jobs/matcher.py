@@ -1,3 +1,4 @@
+import math
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 from sentence_transformers import SentenceTransformer, CrossEncoder
@@ -23,7 +24,7 @@ def normalize(values):
     #guarding against every score being equal, which would divide by 0
     if high - low< 1e-9:
         return[0.0 for _ in values]
-    return[(v-low)/high-low() for v in values]
+    return[(v-low)/(high-low) for v in values]
 
 #ranking listings against a student's profile text using keyword overlap
 def rank_listings(profile_text, listings):
@@ -46,7 +47,7 @@ def rank_listings(profile_text, listings):
     #blending the two halves after scaling each to 0 to 1 so they are comparable
     tfidf_norm = normalize(list(tfidf_sims))
     emb_norm = normalize(list(emb_sims))
-    hybrid = [0.5*e + 0.5 * t for e, t in zip(emb_norm, tfidf_norm )]
+    hybrid = [0.8*e + 0.2 * t for e, t in zip(emb_norm, tfidf_norm )]
     #ordering by the hybrid score to form the shortlist the reranker will re-score
     shortlist =[job for score, job in sorted(zip(hybrid, listings), key=lambda pair: pair[0], reverse=True)]
     #stage 2: the cross-encoder reads the profile and each job together and scores the fit
