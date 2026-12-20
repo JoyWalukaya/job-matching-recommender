@@ -1,80 +1,113 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DeKUT Attachment Hub</title>
-    <style>
-        body { font-family: Arial, sans-serif; background: #fdf2f6; color: #333; margin: 0; }
-        header { background: #ffd6e7; padding: 28px 20px; text-align: center; }
-        header h1 { margin: 0; color: #a63b63; font-size: 26px; }
-        header p { margin: 6px 0 0; color: #b05675; font-size: 14px; }
-        .container { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeKUT Attachment Hub</title>
+  <style>
+    :root{
+      --ink:#2c2c2c; --muted:#8a8a8a;
+      --pink:#f7c5d9; --pink-soft:#fde4ee; --pink-deep:#e07aa6;
+      --green:#cdebd0; --green-soft:#e7f4e4; --green-deep:#7bc98a;
+      --page:#fbf8fa;
+    }
+    *{box-sizing:border-box;}
+    body{font-family:'Segoe UI',Arial,sans-serif;background:var(--page);color:var(--ink);margin:0;}
 
-        .filters { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
-        .chip { padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px;
-                background: #fff; color: #a63b63; border: 1px solid #f0bcd0; }
-        .chip.active { background: #a63b63; color: #fff; border-color: #a63b63; }
+    /* floating nav bar */
+    .nav{display:flex;align-items:center;justify-content:space-between;background:#fff;
+         margin:18px auto;padding:12px 22px;max-width:1100px;border-radius:40px;
+         box-shadow:0 4px 18px rgba(0,0,0,0.06);}
+    .brand{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;}
+    .brand span{color:var(--pink-deep);}
+    .nav-actions{display:flex;align-items:center;gap:10px;}
+    .btn{border:none;cursor:pointer;font-size:14px;padding:9px 18px;border-radius:30px;
+         text-decoration:none;display:inline-block;font-weight:600;}
+    .btn-green{background:var(--green-deep);color:#fff;}
+    .btn-green:hover{background:#69bd7a;}
+    .btn-pink{background:var(--pink);color:var(--ink);}
+    .btn-pink:hover{background:#f3b2cd;}
+    .btn-ghost{background:transparent;color:var(--ink);border:1px solid #e3e3e3;}
+    .btn-ghost:hover{border-color:var(--pink-deep);color:var(--pink-deep);}
+    .logout-form{display:inline;margin:0;}
 
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
-        .card { background: #fff; border-radius: 14px; padding: 18px;
-                box-shadow: 0 1px 5px rgba(0,0,0,0.08); display: flex; flex-direction: column; }
-        .card h2 { margin: 0 0 6px; font-size: 17px; color: #2f6b2f; }
-        .meta { font-size: 13px; color: #777; margin-bottom: 10px; }
-        .tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px;
-               margin: 0 6px 10px 0; background: #ffe0ec; color: #a63b63; }
-        .tag.type-job { background: #d9ecff; color: #1d5a99; }
-        .tag.type-attachment { background: #e3f6df; color: #2f6b2f; }
-        .tag.type-internship { background: #ffeccf; color: #9a5b12; }
-        .desc { font-size: 14px; color: #555; flex-grow: 1; }
-        .apply { margin-top: 12px; background: #a7d7a7; color: #1e4d1e; padding: 9px 16px;
-                 border-radius: 8px; text-decoration: none; font-weight: bold; text-align: center; }
-        .apply:hover { background: #8cc98c; }
-    </style>
+    /* inset hero card */
+    .hero{position:relative;overflow:hidden;max-width:1100px;margin:10px auto 26px;
+    border-radius:26px;text-align:center;background:#f6cada;padding:72px 30px;
+    box-shadow:insert 0 12px 34px rgba(120,60,90,0.24), insert 0 -8px 24px rgba(120,60,90,0.10);}
+    .hero h1{margin:0;font-size:40px;color:#1f1f1f;letter-spacing:.3px;position:relative;}
+    .hero .cta{margin-top:22px;position:relative;}
+    .spark{position:absolete;background:#fff; border-radius:50%;opacity:.7;}
+
+    /* body */
+    .container{max-width:1100px;margin:0 auto 40px;padding:0 20px;}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;}
+    .chip{padding:8px 18px;border-radius:30px;text-decoration:none;font-size:14px;
+          background:#fff;color:var(--ink);border:1px solid #eacdd9;}
+    .chip.active{background:var(--pink-deep);color:#fff;border-color:var(--pink-deep);}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+    .card{background:#fff;border-radius:16px;padding:18px;
+          box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;flex-direction:column;}
+    .card h2{margin:0 0 6px;font-size:17px;color:var(--ink);}
+    .meta{font-size:13px;color:var(--muted);margin-bottom:10px;}
+    .tag{display:inline-block;padding:3px 12px;border-radius:30px;font-size:12px;
+         margin:0 6px 10px 0;background:#f0f0f0;color:#555;}
+    .tag.type-job{background:#efefef;color:#444;}
+    .tag.type-attachment{background:var(--green-soft);color:#4f9a5e;}
+    .tag.type-internship{background:var(--pink-soft);color:var(--pink-deep);}
+    .desc{font-size:14px;color:#555;flex-grow:1;}
+    .apply{margin-top:12px;background:var(--green-deep);color:#fff;padding:9px 16px;
+           border-radius:30px;text-decoration:none;font-weight:600;text-align:center;}
+    .apply:hover{background:#69bd7a;}
+  </style>
 </head>
 <body>
-    <header>
-        <div style="text-align:right; margin-bottom:8px; font-size:14px;">
-            {% if user.is_authenticated %}
-                Hi, {{ user.email }}
-                <a href = "{% url 'find_your_fit'%}" style="color:#a63b63; margin: 0 10px; ">Find your fit</a>
-                <a href="{% url 'profile' %}" style="color:#a63b63; margin:0 10px;">My profile</a>
-                <form method="post" action="{% url 'logout' %}" style="display:inline; margin-left:8px;">
-                    {% csrf_token %}
-                    <button type="submit" style="background:#a63b63;color:#fff;border:none;padding:5px 12px;border-radius:14px;cursor:pointer;">Log out</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}" style="color:#a63b63;margin-right:10px;">Log in</a>
-                <a href="{% url 'signup' %}" style="color:#a63b63;">Sign up</a>
-            {% endif %}
-        </div>
-        <h1>DeKUT Attachment Hub</h1>
-        <p>Jobs, attachments and internships in one place</p>
-    </header>
-    <div class="container">
-        <div class="filters">
-            <a href="?type=all" class="chip {% if selected_type == 'all' %}active{% endif %}">All</a>
-            <a href="?type=job" class="chip {% if selected_type == 'job' %}active{% endif %}">Jobs</a>
-            <a href="?type=attachment" class="chip {% if selected_type == 'attachment' %}active{% endif %}">Attachments</a>
-            <a href="?type=internship" class="chip {% if selected_type == 'internship' %}active{% endif %}">Internships</a>
-        </div>
-
-        <div class="grid">
-            {% for listing in listings %}
-            <div class="card">
-                <h2>{{ listing.title }}</h2>
-                <div class="meta">{{ listing.organization }} · {{ listing.location }}</div>
-                <div>
-                    <span class="tag type-{{ listing.listing_type }}">{{ listing.get_listing_type_display }}</span>
-                    {% if listing.deadline %}<span class="tag">Due {{ listing.deadline }}</span>{% endif %}
-                </div>
-                <div class="desc">{{ listing.description|truncatewords:25 }}</div>
-                <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
-            </div>
-            {% empty %}
-            <p>No listings here yet.</p>
-            {% endfor %}
-        </div>
+  <nav class="nav">
+    <a class="brand" href="{% url 'listing_list' %}">DeKUT Attachment Hub</a>
+    <div class="nav-actions">
+      {% if user.is_authenticated %}
+        <a class="btn btn-green" href="{% url 'find_your_fit' %}">Find your fit</a>
+        <a class="btn btn-pink" href="{% url 'profile' %}">My profile</a>
+        <form class="logout-form" method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-ghost">Log out</button>
+        </form>
+      {% else %}
+        <a class="btn btn-ghost" href="{% url 'login' %}">Log in</a>
+        <a class="btn btn-pink" href="{% url 'signup' %}">Sign up</a>
+      {% endif %}
     </div>
+  </nav>
+
+  <section class="hero">
+    <span class="spark" style="width:8px;height:8px;top:26px;left:16px;"></span>
+  </section>
+
+  <div class="container">
+    <div class="filters">
+      <a href="?type=all" class="chip {% if selected_type == 'all' %}active{% endif %}">All</a>
+      <a href="?type=job" class="chip {% if selected_type == 'job' %}active{% endif %}">Jobs</a>
+      <a href="?type=attachment" class="chip {% if selected_type == 'attachment' %}active{% endif %}">Attachments</a>
+      <a href="?type=internship" class="chip {% if selected_type == 'internship' %}active{% endif %}">Internships</a>
+    </div>
+
+    <div class="grid">
+      {% for listing in listings %}
+      <div class="card">
+        <h2>{{ listing.title }}</h2>
+        <div class="meta">{{ listing.organization }} · {{ listing.location }}</div>
+        <div>
+          <span class="tag type-{{ listing.listing_type }}">{{ listing.get_listing_type_display }}</span>
+          {% if listing.deadline %}<span class="tag">Due {{ listing.deadline }}</span>{% endif %}
+        </div>
+        <div class="desc">{{ listing.description|truncatewords:25 }}</div>
+        <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
+      </div>
+      {% empty %}
+      <p>No listings here yet.</p>
+      {% endfor %}
+    </div>
+  </div>
 </body>
 </html>
