@@ -82,6 +82,15 @@
 
   <section class="hero">
     <span class="spark" style="width:8px;height:8px;top:26px;left:16px;"></span>
+    <span clas="spark" style="width:5px;height:5px;top:70px;left:16px;"></span>
+    <span class="spark" style="width:11px;height:11px;bottom:28px;left:28%;opacity:.5;"></span>
+    <span class="spark" style="width:6px;height:6px; bottom:46px;right:18%;"></span>
+    <h1>DeKUT Attachment Hub</h1>
+    {% if user.is_authenticated %}
+    <div class="cta"><a class="btn btn-green" href="{% url 'find_your_fit' %}">Find your fit</a></div>
+    {% else %}
+    <div class="cta"> <a class="btn btn-pink" href="{% url 'signup' %}">Get started</a></div>
+    {% endif %}
   </section>
 
   <div class="container">
