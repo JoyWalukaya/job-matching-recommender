@@ -2,28 +2,37 @@ from django.contrib.auth.decorators import login_required
 from accounts.models import Profile
 from .matcher import rank_listings
 from django.shortcuts import render
+from django.db.models import Q
 from .models import Listing
 
 
 
 #building the view that shows listings, optionally filtered by type
 def listing_list(request):
-    #reading the chosen type from the web address eg ?type=job
     selected_type = request.GET.get("type", "all")
+    # reading the search text from the address, blank if none
+    query = request.GET.get("q", "").strip()
 
-    #starting with every listing newest first
     listings = Listing.objects.all().order_by("-created_at")
 
-    #narrowing to one type only when a real type was chosen
+    # narrowing by type when one is chosen
     if selected_type != "all":
-        listings = listings.filter(listing_type = selected_type)
+        listings = listings.filter(listing_type=selected_type)
 
-    #passing the listings and the active type to the template
-    context= {
-        "listings":listings,
-        "selected_type":selected_type, 
-     }
-    return render(request, "jobs/listing_list.html", context)    
+    # narrowing by the search text across title, organisation and description
+    if query:
+        listings = listings.filter(
+            Q(title__icontains=query)
+            | Q(organization__icontains=query)
+            | Q(description__icontains=query)
+        )
+
+    context = {
+        "listings": listings,
+        "selected_type": selected_type,
+        "query": query,
+    }
+    return render(request, "jobs/listing_list.html", context)   
 
 #ranking all listings for the logged in student
 @login_required
@@ -36,4 +45,6 @@ def find_your_fit(request):
     listings = list(Listing.objects.all())
     #ranking them against the profile
     results = rank_listings(profile_text, listings)
+    # keeping only the strongest matches, not the whole list
+    results = results[:6]    
     return render (request, "jobs/find_your_fit.html", {"results":results, "profile":profile})

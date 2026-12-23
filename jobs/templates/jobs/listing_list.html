@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 
+{% block styles %}
+  .layout{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;max-width:1100px;margin:0 auto 40px;padding:0 20px;}
+  .sidebar{flex:1 1 220px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.05);}
+  .content{flex:999 1 500px;}
+  .side-label{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  .side-input{width:100%;padding:9px;border:1px solid var(--pink-line);border-radius:10px;font-size:14px;box-sizing:border-box;}
+  .side-filters{display:flex;flex-direction:column;gap:8px;}
+  .side-chip{padding:8px 14px;border-radius:12px;text-decoration:none;font-size:14px;color:var(--ink);background:#faf6f8;border:1px solid transparent;}
+  .side-chip:hover{background:#f4eaef;}
+  .side-chip.active{background:var(--pink);border-color:var(--pink-line);}
+{% endblock %}
+
 {% block content %}
   <section class="hero">
     <span class="spark" style="width:8px;height:8px;top:18px;left:16%;"></span>
@@ -13,30 +25,41 @@
       <div class="cta"><a class="btn btn-pink" href="{% url 'signup' %}">Get started</a></div>
     {% endif %}
   </section>
+  <div class="layout">
+    <aside class="sidebar">
+      <form method="get">
+        <input type="hidden" name="type" value="{{ selected_type }}">
+        <div class="side-label">Search</div>
+        <input class="side-input" type="text" name="q" value="{{ query }}" placeholder="Role, company or skill">
+        <button class="btn btn-green" type="submit" style="width:100%;margin-top:10px;">Search</button>
+      </form>
 
-  <div class="container">
-    <div class="filters">
-      <a href="?type=all" class="chip {% if selected_type == 'all' %}active{% endif %}">All</a>
-      <a href="?type=job" class="chip {% if selected_type == 'job' %}active{% endif %}">Jobs</a>
-      <a href="?type=attachment" class="chip {% if selected_type == 'attachment' %}active{% endif %}">Attachments</a>
-      <a href="?type=internship" class="chip {% if selected_type == 'internship' %}active{% endif %}">Internships</a>
-    </div>
-
-    <div class="grid">
-      {% for listing in listings %}
-      <div class="card">
-        <h2>{{ listing.title }}</h2>
-        <div class="meta">{{ listing.organization }} · {{ listing.location }}</div>
-        <div>
-          <span class="tag type-{{ listing.listing_type }}">{{ listing.get_listing_type_display }}</span>
-          {% if listing.deadline %}<span class="tag">Due {{ listing.deadline }}</span>{% endif %}
-        </div>
-        <div class="desc">{{ listing.description|truncatewords:25 }}</div>
-        <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
+      <div class="side-label" style="margin-top:22px;">Type</div>
+      <div class="side-filters">
+        <a href="?type=all{% if query %}&q={{ query }}{% endif %}" class="side-chip {% if selected_type == 'all' %}active{% endif %}">All</a>
+        <a href="?type=job{% if query %}&q={{ query }}{% endif %}" class="side-chip {% if selected_type == 'job' %}active{% endif %}">Jobs</a>
+        <a href="?type=attachment{% if query %}&q={{ query }}{% endif %}" class="side-chip {% if selected_type == 'attachment' %}active{% endif %}">Attachments</a>
+        <a href="?type=internship{% if query %}&q={{ query }}{% endif %}" class="side-chip {% if selected_type == 'internship' %}active{% endif %}">Internships</a>
       </div>
-      {% empty %}
-      <p>No listings here yet.</p>
-      {% endfor %}
+    </aside>
+
+    <div class="content">
+      <div class="grid">
+        {% for listing in listings %}
+        <div class="card">
+          <h2>{{ listing.title }}</h2>
+          <div class="meta">{{ listing.organization }} · {{ listing.location }}</div>
+          <div>
+            <span class="tag type-{{ listing.listing_type }}">{{ listing.get_listing_type_display }}</span>
+            {% if listing.deadline %}<span class="tag">Due {{ listing.deadline }}</span>{% endif %}
+          </div>
+          <div class="desc">{{ listing.description|truncatewords:25 }}</div>
+          <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
+        </div>
+        {% empty %}
+        <p>No listings match your search.</p>
+        {% endfor %}
+      </div>
     </div>
   </div>
 {% endblock %}
