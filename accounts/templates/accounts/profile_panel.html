@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body{font-family:'Segoe UI',Arial,sans-serif;margin:0;padding:24px 22px;background:#fff;color:#2c2c2c;}
+    h1{font-size:20px;margin-top:0;}
+    label{display:block;font-size:14px;margin:14px 0 4px;color:#444;}
+    input,textarea{width:100%;padding:9px;border:1px solid #f1d2e1;border-radius:8px;font-size:14px;box-sizing:border-box;font-family:inherit;}
+    textarea{min-height:120px;}
+    .save{margin-top:18px;background:#86cf90;color:#fff;border:none;padding:11px 22px;border-radius:30px;cursor:pointer;font-weight:600;}
+    .msg{background:#eaf6e8;color:#2f6b2f;padding:8px 12px;border-radius:8px;margin-bottom:12px;font-size:14px;}
+  </style>
+</head>
+<body>
+  <h1>My profile</h1>
+  {% if saved %}<div class="msg">Profile saved.</div>{% endif %}
+  <form method="post" enctype="multipart/form-data" action="{% url 'profile_panel' %}">
+    {% csrf_token %}
+    <label for="id_headline">Headline</label>
+    {{ form.headline }}
+    <label for="id_skills">Your skills and background</label>
+    {{ form.skills }}
+    <label for="id_cv">Upload CV (optional)</label>
+    {{ form.cv }}
+    {% if form.instance.cv %}<p style="font-size:13px;">Current file: <a href="{{ form.instance.cv.url }}" target="_blank">view</a></p>{% endif %}
+    <button type="submit" class="save">Save</button>
+  </form>
+</body>
+</html>
