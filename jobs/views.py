@@ -44,6 +44,6 @@ def find_your_fit(request):
     listings = list(Listing.objects.all())
     #ranking them against the profile
     results = rank_listings(profile_text, listings)
-    # keeping only the strongest matches, not the whole list
+    # keeping only the strongest matches, not the whole of the list
     results = results[:6]    
     return render (request, "jobs/find_your_fit.html", {"results":results, "profile":profile})
