@@ -64,6 +64,13 @@
     .formbox input,.formbox textarea{width:100%;padding:9px;border:1px solid var(--pink-line);
              border-radius:8px;font-size:14px;box-sizing:border-box;font-family:inherit;}
     .formbox textarea{min-height:120px;}
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.3);opacity:0;visibility:hidden;transition:.25s;z-index:40;}
+    .overlay.open{opacity:1;visibility:visible;}
+    .drawer{position:fixed;top:0;right:0;height:100%;width:380px;max-width:92%;background:#fff;
+            box-shadow:-4px 0 22px rgba(0,0,0,0.14);transform:translateX(100%);transition:transform .25s;z-index:50;}
+    .drawer.open{transform:translateX(0);}
+    .drawer-close{position:absolute;top:10px;right:12px;background:none;border:none;font-size:18px;cursor:pointer;color:#555;z-index:2;}
+    .drawer-frame{border:none;width:100%;height:100%;}
 
     {% block styles %}{% endblock %}
   </style>
@@ -74,7 +81,7 @@
     <div class="nav-actions">
       {% if user.is_authenticated %}
         <a class="btn btn-green" href="{% url 'find_your_fit' %}">Find your fit</a>
-        <a class="btn btn-pink" href="{% url 'profile' %}">My profile</a>
+        <button type="button" class="btn btn-pink" onclick="openProfile()">My profile</button>
         <form class="logout-form" method="post" action="{% url 'logout' %}">
           {% csrf_token %}
           <button type="submit" class="btn btn-ghost">Log out</button>
@@ -87,5 +94,22 @@
   </nav>
 
   {% block content %}{% endblock %}
+    <div id="profileOverlay" class="overlay" onclick="closeProfile()"></div>
+  <div id="profileDrawer" class="drawer">
+    <button class="drawer-close" onclick="closeProfile()">✕</button>
+    <iframe id="profileFrame" class="drawer-frame" title="My profile"></iframe>
+  </div>
+  <script>
+    function openProfile(){
+      var f=document.getElementById('profileFrame');
+      if(!f.getAttribute('src')){ f.setAttribute('src','/accounts/profile-panel/'); }
+      document.getElementById('profileDrawer').classList.add('open');
+      document.getElementById('profileOverlay').classList.add('open');
+    }
+    function closeProfile(){
+      document.getElementById('profileDrawer').classList.remove('open');
+      document.getElementById('profileOverlay').classList.remove('open');
+    }
+  </script>
 </body>
 </html>
