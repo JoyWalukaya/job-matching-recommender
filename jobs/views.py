@@ -40,8 +40,7 @@ def find_your_fit(request):
     #getting this student's profile
     profile, created =Profile.objects.get_or_create(user=request.user)
     #joining the headline and skills into one text to match on
-    profile_text =f"{profile.headline} {profile .skills}"
-    #pulling every listing
+    profile_text = f"{profile.headline} {profile.skills} {profile.cv_text}"    #pulling every listing
     listings = list(Listing.objects.all())
     #ranking them against the profile
     results = rank_listings(profile_text, listings)

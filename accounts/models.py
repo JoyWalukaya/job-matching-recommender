@@ -11,6 +11,7 @@ class Profile(models.Model):
     skills = models.TextField(blank=True)
     #storing an optional uploaded CV file
     cv = models.FileField(upload_to="cvs/", blank=True, null=True)
-
+    #storing the text pulled out of the uploaded cv,for matching
+    cv_text = models.TextField(blank=True)
     def __str__(self):
         return f"Profile of {self.user.email}"

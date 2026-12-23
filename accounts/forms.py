@@ -34,3 +34,12 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
         fields = ("headline", "skills", "cv")
+
+    def save(self, commit=True):
+        profile = super().save(commit=commit)
+        # reading the CV only when a new one was just uploaded
+        if commit and "cv" in self.changed_data and profile.cv:
+            from .cvtext import extract_cv_text
+            profile.cv_text = extract_cv_text(profile.cv)
+            profile.save(update_fields=["cv_text"])
+        return profile
