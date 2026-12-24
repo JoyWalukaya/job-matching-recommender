@@ -44,7 +44,7 @@ def find_your_fit(request):
     listings = list(Listing.objects.all())
     ranked = rank_listings(profile_text, listings)
 
-    #keeping only listings above the relevance bar, then the top 3
+    #keeping only the listings above the relevance bar, then the top 3
     THRESHOLD=25
     matches=[(pct, listing) for pct, listing in ranked if pct>=THRESHOLD][:3]
 
