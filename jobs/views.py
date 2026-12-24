@@ -42,8 +42,10 @@ def find_your_fit(request):
     #joining the headline and skills into one text to match on
     profile_text = f"{profile.headline} {profile.skills} {profile.cv_text}"    #pulling every listing
     listings = list(Listing.objects.all())
-    #ranking them against the profile
-    results = rank_listings(profile_text, listings)
-    # keeping only the strongest matches, not the whole of the list
-    results = results[:6]    
-    return render (request, "jobs/find_your_fit.html", {"results":results, "profile":profile})
+    ranked = rank_listings(profile_text, listings)
+
+    #keeping only listings above the relevance bar, then the top 3
+    THRESHOLD=25
+    matches=[(pct, listing) for pct, listing in ranked if pct>=THRESHOLD][:3]
+
+    return render(request, "jobs/find_your_fit.html", {"matches": matches, "profile":profile})

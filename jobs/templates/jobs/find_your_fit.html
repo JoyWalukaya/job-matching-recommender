@@ -1,30 +1,32 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="hero">
-    <h1>Find your fit</h1>
-  </section>
+  <section class="hero"><h1>Find your fit</h1></section>
 
   <div class="container">
     <p style="text-align:center;margin-bottom:18px;">
       <a class="btn btn-ghost" href="{% url 'listing_list' %}">Back to all listings</a>
     </p>
 
-    {% if not profile.skills %}
+    {% if not profile.skills and not profile.cv_text %}
       <div class="card" style="max-width:520px;margin:0 auto;">
-        Add your skills on <a href="{% url 'profile' %}">your profile</a> first, then come back to see your best matches.
+        Add your skills or upload a CV on <a href="{% url 'profile' %}">your profile</a> first, then come back for your matches.
       </div>
-    {% else %}
+    {% elif matches %}
       <div style="max-width:720px;margin:0 auto;">
-        {% for percent, listing in results %}
+        {% for pct, listing in matches %}
           <div class="card" style="margin-bottom:16px;">
-            {% if forloop.first %}<span class="tag type-internship" style="float:right;">Best match</span>{% endif %}
+            <span class="tag type-internship" style="float:right;">{% if forloop.first %}Best match · {% endif %}{{ pct }}% match</span>
             <h2>{{ listing.title }}</h2>
             <div class="meta">{{ listing.organization }} · {{ listing.location }} · {{ listing.get_listing_type_display }}</div>
             <div class="desc">{{ listing.description|truncatewords:30 }}</div>
             <a class="apply" href="{{ listing.apply_url }}" target="_blank">Apply</a>
           </div>
         {% endfor %}
+      </div>
+    {% else %}
+      <div class="card" style="max-width:520px;margin:0 auto;text-align:center;">
+        No strong matches right now. Add more detail to your skills or CV, or check back as new listings come in.
       </div>
     {% endif %}
   </div>
